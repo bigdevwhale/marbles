@@ -41,6 +41,7 @@ import app.marbles.ui.Go
 import app.marbles.ui.House
 import app.marbles.ui.Language
 import app.marbles.ui.T
+import app.marbles.ui.components.CommunityLinks
 import app.marbles.ui.components.ConfirmDialog
 import app.marbles.ui.components.InfoRow
 import app.marbles.ui.components.SectionTitle
@@ -143,6 +144,8 @@ fun SettingsScreen(house: House, go: Go) {
                 InfoRow(Icons.Rounded.Upload, stringResource(R.string.backup_import), stringResource(R.string.backup_import_sub), onClick = { import.launch(arrayOf("application/zip", "application/octet-stream")) })
             }
             message?.let { Text(it, style = UType.Body.copy(color = U.c.accent), modifier = Modifier.padding(top = 10.dp)) }
+
+            CommunityLinks()
 
             SectionTitle(stringResource(R.string.set_about))
             Text(stringResource(R.string.set_privacy), style = UType.Muted)
