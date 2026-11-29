@@ -122,7 +122,8 @@
     <string name="log_started">Начало</string>
     <string name="log_minutes">Сколько</string>
     <string name="log_memory">На память</string>
-    <string name="log_photo">Одна фотография</string>
+    <string name="log_photo">Снять фото</string>
+    <string name="log_gallery">Из галереи</string>
     <string name="log_photo_remove">Убрать фотографию</string>
     <string name="log_quote_hint">Что сказал{|а}</string>
     <string name="log_answer_hint">Ответ — своими словами ребёнка</string>

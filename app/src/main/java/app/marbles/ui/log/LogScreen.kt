@@ -6,6 +6,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -121,6 +123,14 @@ fun LogScreen(id: Long, kid: Long, ideaKey: String, questionKey: String, house: 
             photo = name
         } else f?.delete()
     }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    // a picture already in the gallery (#1): copied into the app's own files like a fresh one
+    val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) runCatching { ctx.contentResolver.openInputStream(uri)?.use { container.vault.take(it, "jpg") } }.getOrNull()?.let { name ->
+            fresh = fresh + name
+            photo = name
+        }
+    }
     fun shoot() {
         val f = container.vault.capture()
         shooting = f
@@ -201,7 +211,10 @@ fun LogScreen(id: Long, kid: Long, ideaKey: String, questionKey: String, house: 
                 }
                 Spacer(Modifier.height(10.dp))
             } else {
-                SoftButton(stringResource(R.string.log_photo), ::shoot, Modifier.fillMaxWidth(), icon = Icons.Rounded.CameraAlt)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SoftButton(stringResource(R.string.log_photo), ::shoot, Modifier.weight(1f), icon = Icons.Rounded.CameraAlt)
+                    SoftButton(stringResource(R.string.log_gallery), { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, Modifier.weight(1f), icon = Icons.Rounded.PhotoLibrary)
+                }
                 Spacer(Modifier.height(10.dp))
             }
             UTextField(

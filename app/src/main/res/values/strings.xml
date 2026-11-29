@@ -122,7 +122,8 @@
     <string name="log_started">Started</string>
     <string name="log_minutes">How long</string>
     <string name="log_memory">To remember</string>
-    <string name="log_photo">One picture</string>
+    <string name="log_photo">Take a photo</string>
+    <string name="log_gallery">From the gallery</string>
     <string name="log_photo_remove">Remove the picture</string>
     <string name="log_quote_hint">Something they said</string>
     <string name="log_answer_hint">Their answer, in their words</string>

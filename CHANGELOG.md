@@ -6,6 +6,15 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.1.0] - 2026-11-29
+
+### Added
+- **A photo from the gallery (#1).** An evening's memory takes a picture already on the phone as well as a new one: «From the gallery» beside «Take a photo». It's copied into the app's own files, so clearing the gallery never takes it away.
+
+<!-- tg
+К записи вечера теперь можно добавить фото из галереи, а не только снять новое
+-->
+
 ## [1.0.1] - 2026-10-25
 
 ### Added
