@@ -6,6 +6,15 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.1.1] - 2026-12-23
+
+### Fixed
+- **The end of the family hours can be changed (#2).** The second dial closed together with the first, so only the beginning could be set. Now the beginning and the end are two buttons, each with its own dial, and the end can be midnight.
+
+<!-- tg
+Исправили: в семейных часах теперь меняется и конец, а не только начало. Начало и конец стали двумя отдельными кнопками, конец можно поставить и на полночь.
+-->
+
 ## [1.1.0] - 2026-11-29
 
 ### Added

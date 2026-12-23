@@ -255,4 +255,16 @@ class MarblesTest {
         assertEquals(all.evenings, back.evenings)
         assertEquals(listOf("a" to 50, "b" to 45), back.evenings[0].appMinutes)
     }
+
+    /** #2: the beginning and the end of the family hours move on their own, and never cross. */
+    @Test fun familyHours() {
+        val h = Hours(18 * 60, 21 * 60)
+        assertEquals(Hours(18 * 60, 19 * 60), h.endingAt(19 * 60))
+        assertEquals(Hours(14 * 60, 21 * 60), h.startingAt(14 * 60))
+        assertEquals(Hours(22 * 60, 22 * 60 + 30), h.startingAt(22 * 60))
+        assertEquals(Hours(16 * 60 + 30, 17 * 60), h.endingAt(17 * 60))
+        assertEquals(Hours(18 * 60, 24 * 60), h.endingAt(0))
+        assertEquals(Hours(23 * 60 + 30, 24 * 60), h.startingAt(23 * 60 + 59))
+        assertEquals(Hours(0, 30), h.endingAt(5))
+    }
 }

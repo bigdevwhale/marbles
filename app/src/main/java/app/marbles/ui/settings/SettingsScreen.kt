@@ -48,6 +48,7 @@ import app.marbles.ui.components.SectionTitle
 import app.marbles.ui.components.Segmented
 import app.marbles.ui.components.Stepper
 import app.marbles.ui.components.SwitchRow
+import app.marbles.ui.components.HoursRow
 import app.marbles.ui.components.TimeDialog
 import app.marbles.ui.components.TopBar
 import app.marbles.ui.components.UCard
@@ -97,8 +98,8 @@ fun SettingsScreen(house: House, go: Go) {
             SectionTitle(stringResource(R.string.set_hours))
             UCard(padding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)) {
                 Text(stringResource(R.string.set_hours_sub), style = UType.Muted, modifier = Modifier.padding(top = 8.dp))
-                InfoRow(Icons.Rounded.NightsStay, stringResource(R.string.set_weekdays), T.hours(c, s.weekdayHours.from, s.weekdayHours.to), onClick = { pick = Pick.WD_FROM })
-                InfoRow(Icons.Rounded.WbSunny, stringResource(R.string.set_weekends), T.hours(c, s.weekendHours.from, s.weekendHours.to), onClick = { pick = Pick.WE_FROM })
+                HoursRow(Icons.Rounded.NightsStay, stringResource(R.string.set_weekdays), T.clock(c, s.weekdayHours.from), T.clockEnd(c, s.weekdayHours.to), { pick = Pick.WD_FROM }, { pick = Pick.WD_TO })
+                HoursRow(Icons.Rounded.WbSunny, stringResource(R.string.set_weekends), T.clock(c, s.weekendHours.from), T.clockEnd(c, s.weekendHours.to), { pick = Pick.WE_FROM }, { pick = Pick.WE_TO })
             }
 
             SectionTitle(stringResource(R.string.mirror_title))
@@ -156,10 +157,10 @@ fun SettingsScreen(house: House, go: Go) {
     }
     when (pick) {
         // Family hours are picked as a pair: the start, then the end.
-        Pick.WD_FROM -> TimeDialog(s.weekdayHours.from, { pick = null }) { m -> set { it.copy(weekdayHours = Hours(m, maxOf(it.weekdayHours.to, m + 30))) }; pick = Pick.WD_TO }
-        Pick.WD_TO -> TimeDialog(s.weekdayHours.to.coerceAtMost(23 * 60 + 59), { pick = null }) { m -> set { it.copy(weekdayHours = Hours(it.weekdayHours.from, maxOf(m, it.weekdayHours.from + 15))) } }
-        Pick.WE_FROM -> TimeDialog(s.weekendHours.from, { pick = null }) { m -> set { it.copy(weekendHours = Hours(m, maxOf(it.weekendHours.to, m + 30))) }; pick = Pick.WE_TO }
-        Pick.WE_TO -> TimeDialog(s.weekendHours.to.coerceAtMost(23 * 60 + 59), { pick = null }) { m -> set { it.copy(weekendHours = Hours(it.weekendHours.from, maxOf(m, it.weekendHours.from + 15))) } }
+        Pick.WD_FROM -> TimeDialog(s.weekdayHours.from % Hours.DAY, { pick = null }, stringResource(R.string.set_weekdays) + ": " + stringResource(R.string.hours_from)) { m -> set { it.copy(weekdayHours = it.weekdayHours.startingAt(m)) } }
+        Pick.WD_TO -> TimeDialog(s.weekdayHours.to % Hours.DAY, { pick = null }, stringResource(R.string.set_weekdays) + ": " + stringResource(R.string.hours_to)) { m -> set { it.copy(weekdayHours = it.weekdayHours.endingAt(m)) } }
+        Pick.WE_FROM -> TimeDialog(s.weekendHours.from % Hours.DAY, { pick = null }, stringResource(R.string.set_weekends) + ": " + stringResource(R.string.hours_from)) { m -> set { it.copy(weekendHours = it.weekendHours.startingAt(m)) } }
+        Pick.WE_TO -> TimeDialog(s.weekendHours.to % Hours.DAY, { pick = null }, stringResource(R.string.set_weekends) + ": " + stringResource(R.string.hours_to)) { m -> set { it.copy(weekendHours = it.weekendHours.endingAt(m)) } }
         Pick.EVENING -> TimeDialog(s.eveningAt, { pick = null }) { m -> set { it.copy(eveningAt = m) } }
         null -> Unit
     }

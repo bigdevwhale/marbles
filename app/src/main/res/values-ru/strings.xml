@@ -268,6 +268,8 @@
     <string name="set_hours">Семейные часы</string>
     <string name="set_hours_sub">Когда дети дома и не спят. Зеркало смотрит только на эти часы.</string>
     <string name="set_weekdays">Будни</string>
+    <string name="hours_from">начало</string>
+    <string name="hours_to">конец</string>
     <string name="set_weekends">Выходные</string>
     <string name="set_usage">Доступ к истории использования</string>
     <string name="set_usage_on">Включён: зеркало видит телефон</string>

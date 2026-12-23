@@ -268,6 +268,8 @@
     <string name="set_hours">Family hours</string>
     <string name="set_hours_sub">When the children are home and awake. The mirror looks only at these hours.</string>
     <string name="set_weekdays">Weekdays</string>
+    <string name="hours_from">from</string>
+    <string name="hours_to">until</string>
     <string name="set_weekends">Weekends</string>
     <string name="set_usage">Usage access</string>
     <string name="set_usage_on">On: the mirror sees the phone</string>

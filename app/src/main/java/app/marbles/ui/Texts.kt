@@ -70,7 +70,10 @@ object T {
         java.time.LocalTime.of((m / 60).coerceIn(0, 23), m % 60).format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale(c)))
 
     /** "18:00–21:00". */
-    fun hours(c: Context, from: Int, to: Int): String = clock(c, from) + "–" + if (to >= 24 * 60) "24:00" else clock(c, to)
+    fun hours(c: Context, from: Int, to: Int): String = clock(c, from) + "–" + clockEnd(c, to)
+
+    /** The end of some hours, which may be midnight. */
+    fun clockEnd(c: Context, to: Int): String = if (to >= 24 * 60) "24:00" else clock(c, to)
 
     /** "1 h 40 min", "15 min". */
     fun span(c: Context, minutes: Int): String {

@@ -29,6 +29,19 @@ data class Session(
 /** The hours of a day that belong to the family, minutes after midnight. */
 data class Hours(val from: Int, val to: Int) {
     val minutes: Int get() = (to - from).coerceAtLeast(0)
+
+    /** Beginning at [m]; an end that would come too soon after it moves on. */
+    fun startingAt(m: Int): Hours = m.coerceIn(0, DAY - LEAST).let { Hours(it, maxOf(to, it + LEAST)) }
+
+    /** Ending at [m], where 00:00 is the midnight that closes the day; a beginning too close to it moves back. */
+    fun endingAt(m: Int): Hours = (if (m == 0) DAY else m).coerceIn(LEAST, DAY).let { Hours(minOf(from, it - LEAST), it) }
+
+    companion object {
+        const val DAY = 24 * 60
+
+        /** The shortest family hours can be. */
+        const val LEAST = 30
+    }
 }
 
 data class Settings(

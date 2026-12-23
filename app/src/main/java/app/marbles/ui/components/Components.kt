@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -229,6 +230,33 @@ fun InfoRow(icon: ImageVector, label: String, value: String, tint: Color = U.c.a
     }
 }
 
+/** Hours of a day inside a card: icon, label, and the beginning and the end, each a button of its own. */
+@Composable
+fun HoursRow(icon: ImageVector, label: String, from: String, to: String, onFrom: () -> Unit, onTo: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconDisc(icon, 40.dp, U.c.accent, U.c.accentSoft)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(label, style = UType.Muted)
+            Spacer(Modifier.height(4.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TimeButton(from, stringResource(R.string.hours_from), onFrom)
+                Text("–", style = UType.Strong, modifier = Modifier.padding(horizontal = 8.dp))
+                TimeButton(to, stringResource(R.string.hours_to), onTo)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TimeButton(time: String, what: String, onClick: () -> Unit) {
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+    Box(
+        Modifier.clip(shape).background(U.c.accentSoft).clickable(onClickLabel = what, onClick = onClick).heightIn(min = 44.dp).padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center,
+    ) { Text(time, style = UType.Strong) }
+}
+
 /** Ring that fills toward a goal. */
 @Composable
 fun ProgressRing(fraction: Float, modifier: Modifier = Modifier, stroke: Dp = 12.dp, color: Color = U.c.accent, track: Color = U.c.accentSoft, content: @Composable () -> Unit = {}) {
@@ -313,11 +341,12 @@ fun ConfirmDialog(title: String, text: String, confirm: String, onConfirm: () ->
 /** Clock-face picker for a reminder; [minutes] after midnight in and out. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TimeDialog(minutes: Int, onDismiss: () -> Unit, onPicked: (Int) -> Unit) {
+fun TimeDialog(minutes: Int, onDismiss: () -> Unit, title: String? = null, onPicked: (Int) -> Unit) {
     val state = rememberTimePickerState(minutes / 60, minutes % 60)
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = U.c.bg,
+        title = title?.let { { Text(it, style = UType.Strong.copy(fontSize = 19.sp)) } },
         confirmButton = {
             TextButton(onClick = { onPicked(state.hour * 60 + state.minute); onDismiss() }) { Text(stringResource(R.string.save), color = U.c.accent) }
         },
